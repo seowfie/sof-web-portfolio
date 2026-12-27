@@ -91,3 +91,10 @@ main.on-home>.desk0{padding:124px 16px 190px}
 @media(min-width:1200px){.inks{position:fixed;z-index:20;right:max(16px,calc(50vw - 780px));top:54%;translate:0 -50%;margin:0;flex-direction:column;padding:8px 5px}.inks [style]{width:44px}}
 @media(max-width:1060px){.flags{left:0;right:0}.flags button{height:64px;padding:18px 4px 9px;font-size:18px}.flags [data-here]{height:76px}[data-type=pixel] .flags button{font-size:16.5px}.flags button::before{border-width:20px;border-image-width:20px}.flags button::after{inset:8px 7px -14px}}
 @media(max-width:380px){.flags button{font-size:17px}[data-type=pixel] .flags button{font-size:15.5px}}
+/* phones and tablets: stickers are tapped, so a finger can still scroll past them */
+.hand .slim{display:none}
+@media(max-width:1060px){.hand .wide{display:none}.hand .slim{display:inline}main.on-home{overflow-x:clip}.tile{touch-action:manipulation;cursor:pointer}}
+@media(min-width:601px) and (max-width:1060px){.sheet .print img{aspect-ratio:1.6}}
+@media(max-width:600px){.leafhead{top:50px}.clock{width:104px}.scraps .sticky{padding:12px 14px}.scraps{gap:8px 5cqw}.clock small{font-size:12px}.on-about .inner>.bit{display:none}.on-letter .env{width:80%}.on-letter .sign{font-size:24px}}
+@media(max-width:380px){.flags button{font-size:15px;padding-inline:0}[data-type=pixel] .flags button{font-size:13.5px}.sheet .print{margin-top:20px}.sheet .print .tape{width:70px;height:22px;top:-12px}.leafhead{font-size:24px}.leafhead time{font-size:12.5px;padding-top:4px}.on-letter .sign{font-size:19px}.on-letter .letter{padding:10px 12px}.on-letter .letter p{margin-bottom:4px}}
+@media(min-width:1061px) and (max-width:1240px){.hints{gap:10px;margin-right:34px;font-size:13px}}

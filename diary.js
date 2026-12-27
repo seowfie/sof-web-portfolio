@@ -60,7 +60,7 @@ const diary = () => {
   <div class="diary">
     <div class="flap">
       <div class="tucked"><i class="cloth" aria-hidden="true"></i><nav class="memo" aria-label="Diary pages">${GROUPS.map((g) => `<div class="list" data-g="${g}"><h3>${g}</h3>${rule()}<ul>${SHEETS.map((s, i) => (s.group === g ? `<li><button data-page="${i}"><span>${s.note}</span></button></li>` : '')).join('')}</ul></div>`).join('')}</nav></div>
-      <div class="pouch"><p class="hand">drag me onto a page</p><div class="tray">${Object.keys(STICKERS).map((k) => `<button class="tile" data-k="${k}" aria-label="${STICKERS[k][0]}">${STICKERS[k][2]()}</button>`).join('')}</div></div>
+      <div class="pouch"><p class="hand"><span class="wide">drag me onto a page</span><span class="slim">tap one to stick it on the page</span></p><div class="tray">${Object.keys(STICKERS).map((k) => `<button class="tile" data-k="${k}" aria-label="${STICKERS[k][0]}">${STICKERS[k][2]()}</button>`).join('')}</div></div>
     </div>
     <div class="liner" aria-hidden="true"><i class="slip"></i>${bit(sprig(), 'left:9%;top:39%;width:46%;rotate:-7deg')}${bit(washi('#f3dd97', '#fff6d8'), 'left:17%;top:64%;width:33%;rotate:-14deg')}${bit(sewn('heart', '--pink'), 'left:20%;top:78%;width:24%;rotate:-10deg')}</div>
     <div class="charm" aria-hidden="true"><i class="string"></i>${bow()}${mark()}</div>
@@ -210,7 +210,9 @@ function openDiary(root, signal) {
   on(root, 'click', (e) => {
     const q = (s) => e.target.closest(s), t = q('.tile'), pg = q('button[data-page]'), st = q('[data-step]'), d = q('[data-do]'), i = q('[data-ink]');
     if (t && !dragged) add(t.dataset.k, 24 + Math.random() * 52, 34 + Math.random() * 40);
-    if (pg) { turnTo(+pg.dataset.page); if (stack.getBoundingClientRect().top < 0 || stack.getBoundingClientRect().top > innerHeight * 0.5) $('.block').scrollIntoView({ behavior: calm() ? 'auto' : 'smooth' }); }
+    if (pg) turnTo(+pg.dataset.page);
+    /* On phones and tablets the list and the stickers sit below the page, so go back up to show what changed. */
+    if (pg || (t && !dragged)) { const top = stack.getBoundingClientRect().top; if (top < 0 || top > innerHeight * 0.5) $('.block').scrollIntoView({ behavior: calm() ? 'auto' : 'smooth' }); }
     if (st && !pulled) turnTo((turning ? turning.to : cur) + +st.dataset.step);
     if (d && pick >= 0) change(d.dataset.do); if (i) dip(i.dataset.ink); if (q('[data-undo]')) undo(); if (q('.pen')) hold(!drawing); if (q('[data-penback]')) { hold(false); $('.pen').focus({ preventScroll: true }); }
     if (q('.seal')) { $('.env').toggleAttribute('data-open'); Sound.play('slide'); } if (!q('.stk,.turn,.tile')) choose(-1);
