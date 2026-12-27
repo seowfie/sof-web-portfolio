@@ -1,0 +1,14 @@
+/* Three font sets, switched from the navbar. data-type on <html> says which one is used. The files are from Google Fonts, under the SIL Open Font License. */
+@font-face{font-family:"storybook head";src:url(fonts/mystery-quest.woff2) format("woff2");size-adjust:92%;font-weight:400 700;font-display:swap}
+@font-face{font-family:"storybook body";src:url(fonts/kaisei-opti.woff2) format("woff2");size-adjust:98%;font-weight:400;font-display:swap}
+@font-face{font-family:"storybook body";src:url(fonts/kaisei-opti-bold.woff2) format("woff2");size-adjust:98%;font-weight:600 700;font-display:swap}
+[data-type=storybook]{--head:"storybook head",cursive;--body:"storybook body",Georgia,serif}
+@font-face{font-family:"school head";src:url(fonts/borel.woff2) format("woff2");size-adjust:74%;ascent-override:100%;descent-override:42%;line-gap-override:0%;font-weight:400 700;font-display:swap}
+@font-face{font-family:"school body";src:url(fonts/delius.woff2) format("woff2");size-adjust:104%;font-weight:400;font-display:swap}
+[data-type=school]{--head:"school head",cursive;--body:"school body",Georgia,serif}
+@font-face{font-family:"pixel head";src:url(fonts/pixelify-sans.woff2) format("woff2");size-adjust:80%;font-weight:400 700;font-display:swap}
+@font-face{font-family:"pixel body";src:url(fonts/dotgothic16.woff2) format("woff2");size-adjust:100%;font-weight:400;font-display:swap}
+[data-type=pixel]{--head:"pixel head",cursive;--body:"pixel body",Georgia,serif}
+[data-type=pixel] *{font-variant-ligatures:none!important}
+/* Schoolbook and Pixel have no bold file: keep the browser from faking one, which smears the letters */
+:root{font-synthesis-weight:none}
